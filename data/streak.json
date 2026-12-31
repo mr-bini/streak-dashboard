@@ -8,11 +8,11 @@
   },
   "generated_at": "2026-12-31",
   "stats": {
-    "days_logged": 1,
-    "current_streak": 1,
-    "longest_streak": 1,
-    "total_minutes": 150,
-    "total_hours": 2.5
+    "days_logged": 2,
+    "current_streak": 2,
+    "longest_streak": 2,
+    "total_minutes": 270,
+    "total_hours": 4.5
   },
   "entries": [
     {
@@ -21,6 +21,13 @@
       "title": "Shipped personal-chatbot + started the 100-day challenge",
       "repo": "personal-chatbot",
       "minutes": 150
+    },
+    {
+      "day": 2,
+      "date": "2026-12-31",
+      "title": "Built & shipped the Streak Dashboard",
+      "repo": "streak-dashboard",
+      "minutes": 120
     }
   ],
   "phases": [
@@ -29,8 +36,8 @@
       "start": 1,
       "end": 7,
       "description": "Publish existing projects and polish them",
-      "logged": 1,
-      "progress": 14
+      "logged": 2,
+      "progress": 29
     },
     {
       "name": "Math notes + Python basics",
