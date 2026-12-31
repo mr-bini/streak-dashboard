@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Biniyam's 100 Days of Building — live GitHub contribution streak dashboard">
+  <title>100 Days of Building · @mr-bini</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">🟢 100-DAY CHALLENGE</span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☀️</button>
+      </div>
+      <h1>100 Days of <span class="accent">Building</span></h1>
+      <p class="subtitle">
+        Real work, pushed every day ·
+        <a href="https://github.com/mr-bini" target="_blank" rel="noopener">@mr-bini</a>
+        · started Dec 30, 2026
+      </p>
+    </header>
+
+    <section id="stats" class="stats" aria-label="Streak statistics"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Activity heatmap</h2>
+          <p class="muted">Each square is a day with real work pushed to GitHub</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span>Less</span><i class="lv-0"></i><i class="lv-1"></i><i class="lv-2"></i><i class="lv-3"></i><span>More</span>
+        </div>
+      </div>
+      <div id="heatmap" class="heatmap"></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Roadmap progress</h2>
+        <p class="muted">Six phases, one realistic plan</p>
+        <div id="phases" class="phases"></div>
+      </section>
+      <section class="panel">
+        <h2>Recent days</h2>
+        <p class="muted">Straight from the daily log entries</p>
+        <div id="timeline" class="timeline"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Projects in this challenge</h2>
+      <div id="projects" class="projects"></div>
+    </section>
+
+    <footer>
+      <p>
+        Built from the logs in
+        <a href="https://github.com/mr-bini/100-days-of-code" target="_blank" rel="noopener">100-days-of-code</a>
+        · refresh with <code>python3 build.py</code> ·
+        <a href="https://github.com/mr-bini/streak-dashboard" target="_blank" rel="noopener">source</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="data/streak-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
