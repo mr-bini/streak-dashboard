@@ -50,8 +50,13 @@
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const weeks = 16;
-  const start = new Date(today);
-  start.setDate(start.getDate() - (weeks * 7 - 1) - ((start.getDay() + 6) % 7));
+  // End on Sunday of the current week, then walk back 16 full weeks so
+  // today's cell is always included in the final column.
+  const mondayIndex = (today.getDay() + 6) % 7;
+  const end = new Date(today);
+  end.setDate(today.getDate() + (6 - mondayIndex));
+  const start = new Date(end);
+  start.setDate(end.getDate() - (weeks * 7 - 1));
   const iso = (d) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
