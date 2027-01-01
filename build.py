@@ -23,6 +23,7 @@ DEFAULT_LOGS = ROOT.parent / "100-days-of-code"
 OUT_FILE = ROOT / "data" / "streak.json"
 
 DAY_FILE_RE = re.compile(r"day-(\d+)\.md$")
+DAY_DIR_RE = re.compile(r"^Day #(\d+) - (.+)$")
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*(?:\n|\Z)", re.DOTALL)
 FIELD_RE = re.compile(r'^([a-z_]+):\s*"?([^"\n]*)"?\s*$', re.M)
 
@@ -67,15 +68,23 @@ PROJECTS = [
 
 
 def parse_log(path: Path) -> dict | None:
-    """Read day number, date, title, repo and minutes from a log's frontmatter."""
+    """Read day number, date, title, repo and minutes from a day's frontmatter."""
     text = path.read_text(encoding="utf-8")
-    match = DAY_FILE_RE.search(path.name)
     fm = FRONTMATTER_RE.match(text)
-    if not match or not fm:
+    if not fm:
+        return None
+    match = DAY_FILE_RE.search(path.name)
+    folder_match = DAY_DIR_RE.match(path.parent.name)
+    day_hint = (
+        int(match.group(1)) if match
+        else int(folder_match.group(1)) if folder_match
+        else None
+    )
+    if day_hint is None:
         return None
     fields = {k: v.strip() for k, v in FIELD_RE.findall(fm.group(1))}
     try:
-        day = int(fields.get("day", match.group(1)))
+        day = int(fields.get("day", day_hint))
         minutes = int(fields.get("minutes", "0") or 0)
         date = dt.date.fromisoformat(fields["date"])
     except (KeyError, ValueError):
@@ -86,6 +95,7 @@ def parse_log(path: Path) -> dict | None:
         "title": fields.get("title", ""),
         "repo": fields.get("repo", ""),
         "minutes": minutes,
+        "folder": path.parent.name if folder_match else "",
     }
 
 
@@ -93,7 +103,14 @@ def load_entries(logs_dir: Path) -> list[dict]:
     if not logs_dir.is_dir():
         return []
     entries = []
-    for path in sorted(logs_dir.glob("day-*.md")):
+    for folder in sorted(logs_dir.iterdir()):
+        if folder.is_dir() and DAY_DIR_RE.match(folder.name):
+            readme = folder / "README.md"
+            if readme.exists():
+                entry = parse_log(readme)
+                if entry:
+                    entries.append(entry)
+    for path in sorted(logs_dir.glob("day-*.md")):  # legacy support
         entry = parse_log(path)
         if entry:
             entries.append(entry)

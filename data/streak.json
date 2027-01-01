@@ -18,23 +18,26 @@
     {
       "day": 1,
       "date": "2026-12-30",
-      "title": "Shipped personal-chatbot + started the 100-day challenge",
+      "title": "Personal AI Chatbot",
       "repo": "personal-chatbot",
-      "minutes": 150
+      "minutes": 150,
+      "folder": "Day #01 - Personal AI Chatbot"
     },
     {
       "day": 2,
       "date": "2026-12-31",
-      "title": "Built & shipped the Streak Dashboard",
+      "title": "Streak Dashboard",
       "repo": "streak-dashboard",
-      "minutes": 120
+      "minutes": 120,
+      "folder": "Day #02 - Streak Dashboard"
     },
     {
       "day": 3,
       "date": "2027-01-01",
-      "title": "Built & shipped the Pomodoro Study Timer",
+      "title": "Pomodoro Study Timer",
       "repo": "pomodoro-timer",
-      "minutes": 150
+      "minutes": 150,
+      "folder": "Day #03 - Pomodoro Study Timer"
     }
   ],
   "phases": [
