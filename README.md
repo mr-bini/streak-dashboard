@@ -21,7 +21,7 @@ No install, no build step — just open `index.html` in any browser. It works of
 
 ```bash
 cd ~/streak-dashboard
-python3 build.py                 # reads ../100-days-of-code/logs/day-*.md
+python3 build.py                 # reads ../100-days-of-code/day-*.md
 git add data/
 git commit -m "Refresh streak data"
 git push

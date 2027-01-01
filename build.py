@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_LOGS = ROOT.parent / "100-days-of-code" / "logs"
+DEFAULT_LOGS = ROOT.parent / "100-days-of-code"
 OUT_FILE = ROOT / "data" / "streak.json"
 
 DAY_FILE_RE = re.compile(r"day-(\d+)\.md$")
